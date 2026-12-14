@@ -35,11 +35,34 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--
 .yearsel{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
 .yearsel button{color:#fff;font-size:22px;width:34px;height:30px;border-radius:10px;background:rgba(255,255,255,.12)}
 .yearsel b{font-size:17px;min-width:60px;text-align:center}
-.months{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.yprog{margin-top:8px;text-align:center;font-size:12px;color:#e0e7ff}
+.ypbar{height:5px;border-radius:9px;background:rgba(255,255,255,.18);margin:2px 30px 6px;overflow:hidden}
+.ypbar i{display:block;height:100%;background:#fff;border-radius:9px}
+.months{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding:2px 2px 4px;scrollbar-width:none}
 .months::-webkit-scrollbar{display:none}
-.mchip{flex:0 0 auto;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#e0e7ff;font-size:13px;font-weight:600;position:relative}
-.mchip.sel{background:#fff;color:var(--pri)}
-.mchip.now::after{content:"";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#facc15}
+.mchip{flex:0 0 auto;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;position:relative;border:2px solid transparent}
+.mchip.past{background:rgba(20,10,60,.42);color:#a5b4fc}
+.mchip.cur{background:#fff;color:var(--pri)}
+.mchip.fut{background:rgba(255,255,255,.16);color:#eef2ff}
+.mchip.sel{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.mchip.past.sel{color:#fff}
+.mchip .ck{position:absolute;top:-5px;right:-4px;width:16px;height:16px;border-radius:50%;background:#22c55e;color:#fff;font-size:10px;display:grid;place-items:center;border:2px solid #5b3fe0}
+.legend{display:flex;justify-content:center;gap:14px;font-size:11px;color:#c7d2fe;margin-top:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.legend .lp{background:rgba(20,10,60,.55)}.legend .lc{background:#fff}.legend .lf{background:rgba(255,255,255,.3)}
+.mstrip{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:12px}
+.mstrip i{height:6px;border-radius:9px;background:#eef0f6}
+.mstrip i.past{background:#c9cbe0}.mstrip i.cur{background:#a5b4fc}.mstrip i.ok{background:#22c55e}
+.mstxt{font-size:12px;color:var(--mut);margin-top:6px}
+.page{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:slin .2s ease-out}
+@keyframes slin{from{transform:translateX(30px);opacity:.5}}
+.page #detail{max-width:640px;margin:0 auto;padding-bottom:calc(30px + var(--safe-bot))}
+.phead{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,var(--pri),#7c3aed);color:#fff;padding:calc(10px + var(--safe-top)) 14px 10px;border-radius:0 0 22px 22px;box-shadow:0 4px 18px rgba(79,70,229,.25)}
+.phead .htitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.pbody{padding:14px}
+.dlabel{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut)}
+.mcard{background:var(--card);border-radius:16px;padding:12px 14px;margin-top:10px;box-shadow:0 1px 3px rgba(30,27,75,.06);font-size:14px}
+.mct{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--pri);margin-bottom:3px}
 
 main{padding:14px}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:18px 4px 8px}
@@ -83,10 +106,11 @@ main{padding:14px}
 /* Sheets / modals */
 .overlay{position:fixed;inset:0;background:rgba(15,13,40,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
 @keyframes fade{from{opacity:0}}
-.sheet{background:var(--bg);width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + var(--safe-bot));animation:up .2s ease-out}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:calc(100vh - var(--safe-top) - 14px);max-height:calc(100dvh - var(--safe-top) - 14px);overflow:auto;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + var(--safe-bot));animation:up .2s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.6}}
 @media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:24px;max-height:88vh}}
-.shead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.overlay{z-index:60}
+.shead{display:flex;align-items:center;gap:8px;margin:-16px -16px 12px;padding:16px 16px 10px;position:sticky;top:-16px;background:var(--bg);z-index:3}
 .shead h3{flex:1;margin:0;font-size:18px}
 .xbtn{width:34px;height:34px;border-radius:11px;background:#e9eaf3;font-size:18px}
 .field{margin-bottom:12px}
@@ -185,7 +209,7 @@ main{padding:14px}
       <button class="ibtn" id="setBtn" title="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="yearsel"><button id="yPrev">‹</button><b id="yLbl"></b><button id="yNext">›</button></div>
-    <div class="months" id="months"></div>
+    <div class="yprog" id="yProg"></div>
   </header>
   <main id="main"></main>
   <button class="fab" id="fab" title="Nuevo objetivo">+</button>
@@ -198,7 +222,7 @@ main{padding:14px}
    Mis Objetivos — v1
    Datos locales (localStorage) + sync opcional con Google Sheets
    ========================================================= */
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 const LS = {data:'mo_data_v1', pend:'mo_pending_v1', cfg:'mo_cfg_v1', pin:'mo_pin_v2'};
 const MES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const MES3 = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -209,6 +233,7 @@ const SUGERENCIAS = [
   {title:'Llegar a 1.000 seguidores', period:'anual', mode:'set', unit:'num', unitLabel:'seguidores', target:1000, emoji:'📱', color:'#db2777'},
   {title:'Ahorro del mes', period:'mensual', mode:'sum', unit:'ARS', unitLabel:'', target:null, emoji:'🐷', color:'#16a34a'},
   {title:'Facturación clientes particulares', period:'mensual', mode:'sum', unit:'ARS', unitLabel:'', target:null, emoji:'💼', color:'#2563eb'},
+  {title:'Posteos del mes', period:'mensual', mode:'sum', unit:'num', unitLabel:'posteos', target:12, emoji:'📸', color:'#db2777'},
 ];
 
 /* ---------- utilidades ---------- */
@@ -216,7 +241,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const pad2 = n => String(n).padStart(2, '0');
-const todayStr = () => { const d = new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); };
+const todayStr = () => { const d = window.__DEMO_NOW ? new Date(window.__DEMO_NOW) : new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); };
 const loadJ = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? def; } catch(e) { return def; } };
 const saveJ = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2400); }
@@ -269,7 +294,7 @@ db.goals ||= {}; db.updates ||= {};
 let pending = loadJ(LS.pend, {});           // "tabla:id" -> true
 let cfg = loadJ(LS.cfg, {});
 cfg.hide ??= false; cfg.lockMin ??= 1; cfg.since ??= 0;
-const now = new Date();
+const now = window.__DEMO_NOW ? new Date(window.__DEMO_NOW) : new Date();
 let view = { year: null, month: now.getMonth() };
 
 function persist(){ saveJ(LS.data, db); saveJ(LS.pend, pending); }
@@ -340,19 +365,22 @@ function yearExpectedFrac(year){
 function pctColor(pct){ return pct==null ? '#94a3b8' : pct>=100 ? 'var(--ok)' : pct>=60 ? 'var(--pri)' : pct>=30 ? 'var(--warn)' : 'var(--bad)'; }
 
 /* ---------- render principal ---------- */
+function curMonthFor(year){ return year===now.getFullYear() ? now.getMonth() : year>now.getFullYear() ? 0 : 11; }
+function monthKind(year, m){
+  if (year<now.getFullYear() || (year===now.getFullYear() && m<now.getMonth())) return 'past';
+  if (year===now.getFullYear() && m===now.getMonth()) return 'cur';
+  return 'fut';
+}
 function render(){
-  if (view.year == null){ view.year = defaultYear(); view.month = view.year===now.getFullYear() ? now.getMonth() : 0; }
+  if (view.year == null) view.year = defaultYear();
   $('#yLbl').textContent = view.year;
   renderEye();
-  // meses
-  const mEl = $('#months'); mEl.innerHTML = '';
-  MES3.forEach((n,i)=>{
-    const b=document.createElement('button');
-    b.className='mchip'+(i===view.month?' sel':'')+(view.year===now.getFullYear()&&i===now.getMonth()?' now':'');
-    b.textContent=n; b.onclick=()=>{view.month=i; render();};
-    mEl.appendChild(b);
-  });
-  requestAnimationFrame(()=>{ const s=mEl.children[view.month]; if(s) mEl.scrollLeft = s.offsetLeft - mEl.clientWidth/2 + s.clientWidth/2; });
+  const fr = yearExpectedFrac(view.year);
+  let yp;
+  if (view.year===now.getFullYear()) yp = `<div class="ypbar"><i style="width:${(fr*100).toFixed(1)}%"></i></div><span>${MES[now.getMonth()]} · ya pasó el ${Math.round(fr*100)}% del año</span>`;
+  else if (view.year>now.getFullYear()){ const d=Math.ceil((new Date(view.year,0,1)-now)/86400000); yp = `<span>${d<=1?'Empieza mañana':'Empieza en '+d+' días'} 🚀</span>`; }
+  else yp = `<span>Año terminado</span>`;
+  $('#yProg').innerHTML = yp;
 
   const all = goalsList(view.year);
   const mensual = all.filter(g=>g.period==='mensual'), anual = all.filter(g=>g.period==='anual');
@@ -365,49 +393,59 @@ function render(){
     main.querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>openGoalForm(null, SUGERENCIAS[+b.dataset.sug]));
     return;
   }
+  const cm = curMonthFor(view.year);
   if (mensual.length){
-    const mk = monthKey(view.year, view.month);
+    const mk = monthKey(view.year, cm);
     const done = mensual.filter(g=>{const p=progress(g,mk);return p.pct!=null&&p.pct>=100;}).length;
-    h += `<div class="sec"><h2>${MES[view.month]} ${view.year}</h2><span>${done} de ${mensual.length} cumplidos</span></div>`;
+    const lbl = view.year===now.getFullYear() ? 'Este mes · '+MES[cm] : MES[cm]+' '+view.year;
+    h += `<div class="sec"><h2>${lbl}</h2><span>${done} de ${mensual.length} cumplido${mensual.length===1?'':'s'}</span></div>`;
     for (const g of mensual) h += goalCard(g, mk);
   }
   if (anual.length){
     h += `<div class="sec"><h2>Objetivos del año</h2><span>${view.year}</span></div>`;
     for (const g of anual) h += goalCard(g, String(view.year));
   }
-  if (mensual.length){
-    h += `<div class="sec"><h2>Resumen del año</h2><span>meses cumplidos</span></div><div class="yeargrid">`;
-    for (const g of mensual){
-      let ok=0, cells='';
-      for (let m=0;m<12;m++){ const st=monthState(g,view.year,m); if(st.cls==='ok') ok++; cells+=`<div class="ycell ${st.cls}" data-m="${m}" title="${MES[m]}: ${st.label}">${MES3[m][0]}</div>`; }
-      h += `<div class="yrow"><div class="yn">${g.emoji||'🎯'} ${esc(g.title)}</div><div class="ycells">${cells}</div><div class="ysum">${ok}/12</div></div>`;
-    }
-    h += `</div>`;
-  }
   main.innerHTML = h;
   main.querySelectorAll('.card').forEach(c=>{
     c.onclick = e => { if (e.target.closest('.addbtn')) return; openDetail(c.dataset.id); };
   });
   main.querySelectorAll('.addbtn').forEach(b=>b.onclick=()=>openUpdateForm(b.dataset.id, b.dataset.period));
-  main.querySelectorAll('.ycell').forEach(c=>c.onclick=()=>{view.month=+c.dataset.m; render(); window.scrollTo({top:0,behavior:'smooth'});});
+}
+
+/* tira de 12 meses debajo de cada objetivo mensual */
+function monthStrip(g){
+  const y=+g.year; let ok=0, past=0, s='';
+  for (let m=0;m<12;m++){
+    const k=monthKind(y,m), st=monthState(g,y,m);
+    if (st.cls==='ok') ok++;
+    if (k==='past') past++;
+    s += `<i class="${k} ${st.cls==='ok'?'ok':''}" title="${MES[m]}: ${st.label}"></i>`;
+  }
+  const txt = past ? `${ok} de ${past + (monthKind(y,curMonthFor(y))==='cur'?1:0)} meses cumplidos` : (ok ? `${ok} mes${ok>1?'es':''} cumplido${ok>1?'s':''}` : 'Ningún mes cerrado todavía');
+  return `<div class="mstrip">${s}</div><div class="mstxt">${txt}</div>`;
 }
 
 function goalCard(g, period){
   const p = progress(g, period);
   const col = g.color || COLORS[0];
   const pctTxt = p.pct==null ? '' : Math.round(p.pct)+'%';
-  let tag='', marker='';
+  let tag='', marker='', extra='';
   if (g.period==='mensual'){
     const [y,m] = period.split('-').map(Number); const st = monthState(g,y,m-1);
     const cls = st.cls==='ok'?'ok':st.cls==='bad'?'bad':st.cls==='part'?'warn':'mut';
     tag = `<span class="tag ${cls}">${st.label}</span>`;
-  } else if (p.t){
-    const frac = yearExpectedFrac(+period);
-    if (frac>0 && frac<1){
-      marker = `<em style="left:${(frac*100).toFixed(1)}%" title="Dónde deberías estar hoy"></em>`;
-      const diff = p.pct - frac*100;
-      tag = p.pct>=100 ? '<span class="tag ok">¡Cumplido!</span>' : diff>=0 ? '<span class="tag ok">Al día</span>' : diff>-10 ? '<span class="tag warn">Un poco atrás</span>' : '<span class="tag bad">Atrasado</span>';
-    } else if (p.pct>=100) tag='<span class="tag ok">¡Cumplido!</span>';
+    extra = monthStrip(g);
+  } else {
+    if (p.t){
+      const frac = yearExpectedFrac(+period);
+      if (frac>0 && frac<1){
+        marker = `<em style="left:${(frac*100).toFixed(1)}%" title="Dónde deberías estar hoy"></em>`;
+        const diff = p.pct - frac*100;
+        tag = p.pct>=100 ? '<span class="tag ok">¡Cumplido!</span>' : diff>=0 ? '<span class="tag ok">Al día</span>' : diff>-10 ? '<span class="tag warn">Un poco atrás</span>' : '<span class="tag bad">Atrasado</span>';
+      } else if (p.pct>=100) tag='<span class="tag ok">¡Cumplido!</span>';
+    }
+    const cm = curMonthFor(+g.year), mg = monthGain(g, cm);
+    if (mg.has && !cfg.hide) extra = `<div class="mstxt">${MES[cm]}: <b style="color:${mg.d>=0?'var(--ok)':'var(--bad)'}">${mg.d>=0?'+':''}${fmtVal(g,mg.d)}</b></div>`;
   }
   const sub = g.period==='mensual' ? (g.mode==='sum'?'Mensual · se suma':'Mensual · valor actual') : (g.mode==='sum'?'Anual · se suma':'Anual · valor actual');
   return `<div class="card" data-id="${g.id}">
@@ -417,7 +455,21 @@ function goalCard(g, period){
     <div class="bar"><i style="width:${Math.min(100,p.pct||0)}%;background:${col}"></i>${marker}</div>
     <div class="cbot"><div><span class="val">${fmtVal(g,p.v??0)}</span>${p.t?` de ${fmtVal(g,p.t)}`:' · <i>sin meta</i>'}</div>
       ${tag}<button class="addbtn" data-id="${g.id}" data-period="${period}">${g.mode==='sum'?'+ Sumar':'Actualizar'}</button></div>
+    ${extra}
   </div>`;
+}
+
+/* cuánto se avanzó en un mes de un objetivo anual */
+function monthGain(g, m){
+  const y=+g.year, mk=monthKey(y,m);
+  const ups = updatesOf(g.id, String(y)).sort((a,b)=>a.date===b.date? a.updatedAt-b.updatedAt : (a.date<b.date?-1:1));
+  const inM = ups.filter(u=>u.date.startsWith(mk));
+  if (!inM.length) return {has:false, d:0};
+  if (g.mode==='sum') return {has:true, d: inM.reduce((s,u)=>s+(+u.value||0),0), n:inM.length};
+  const before = ups.filter(u=>u.date<mk+'-00');
+  const from = before.length ? +before[before.length-1].value : (g.start!=null&&g.start!==''? +g.start : 0);
+  const to = +inM[inM.length-1].value;
+  return {has:true, d: to-from, from, to};
 }
 
 /* ---------- modales ---------- */
@@ -432,6 +484,7 @@ function openSheet(html, onMount){
 }
 function closeSheet(ov){ ov.remove(); }
 function closeAll(){ $('#modals').innerHTML=''; }
+function closeSheets(){ document.querySelectorAll('#modals .overlay').forEach(o=>o.remove()); }
 
 /* --- Formulario de objetivo --- */
 function openGoalForm(id, preset){
@@ -488,7 +541,7 @@ function openGoalForm(id, preset){
       else g.unitLabel = sh.querySelector('#fUnitLabel').value.trim();
       delete g.deleted;
       upsert('goals', g);
-      closeAll();
+      closeSheets();
       if (+g.year !== view.year){ view.year = +g.year; view.month = view.year===now.getFullYear() ? now.getMonth() : 0; }
       render(); toast(editing?'Objetivo actualizado':'Objetivo creado ✓');
     };
@@ -503,16 +556,18 @@ function openGoalForm(id, preset){
 }
 
 /* --- Registrar avance --- */
-function openUpdateForm(goalId, period, upId){
+function openUpdateForm(goalId, period, upId, selMonth){
   const g = db.goals[goalId]; if (!g) return;
   const u = upId ? {...db.updates[upId]} : null;
-  if (!period) period = u ? u.period : (g.period==='mensual' ? monthKey(view.year, view.month) : String(g.year));
+  if (!period) period = u ? u.period : (g.period==='mensual' ? monthKey(+g.year, curMonthFor(+g.year)) : String(g.year));
   let date = u ? u.date : todayStr();
   // la fecha por defecto cae dentro del período
   if (!u){
     if (g.period==='mensual' && !date.startsWith(period)){
       const [y,m]=period.split('-').map(Number); const last=new Date(y,m,0).getDate();
       date = period + '-' + pad2(Math.min(new Date().getDate(), last));
+    } else if (g.period==='anual' && selMonth!=null && monthKind(+g.year, selMonth)==='past'){
+      const last=new Date(+g.year, selMonth+1, 0).getDate(); date = monthKey(+g.year, selMonth)+'-'+pad2(last);
     } else if (g.period==='anual' && !date.startsWith(period)) date = period + (period < date.slice(0,4) ? '-12-31' : '-01-01');
   }
   const pLbl = g.period==='mensual' ? MES[+period.split('-')[1]-1]+' '+period.split('-')[0] : 'Año '+period;
@@ -542,12 +597,12 @@ function openUpdateForm(goalId, period, upId){
       const before = progress(g, per);
       upsert('updates', rec);
       const after = progress(g, per);
-      closeAll(); render(); refreshDetail();
+      closeSheets(); render(); refreshDetail();
       if (after.pct>=100 && (before.pct==null || before.pct<100)) celebrate(g);
       else toast('Guardado ✓');
     };
     const del = sh.querySelector('#uDel');
-    if (del) del.onclick = () => { if(confirm('¿Borrar este registro?')){ remove('updates', u.id); closeAll(); render(); refreshDetail(); toast('Registro borrado'); } };
+    if (del) del.onclick = () => { if(confirm('¿Borrar este registro?')){ remove('updates', u.id); closeSheets(); render(); refreshDetail(); toast('Registro borrado'); } };
     setTimeout(()=>inp.focus(), 250);
   });
 }
@@ -555,61 +610,91 @@ function celebrate(g){
   const ov = openSheet(`<div style="text-align:center;padding:20px 10px"><div style="font-size:64px">🎉</div><h2 style="margin:8px 0">¡Objetivo cumplido!</h2><p style="color:var(--mut)">${esc(g.title)}</p><button class="btn" data-close>Genial</button></div>`);
 }
 
-/* --- Detalle de objetivo --- */
+/* --- Detalle de objetivo (pantalla completa) --- */
 let detailState = null;
 function openDetail(id, period){
   const g = db.goals[id]; if (!g) return;
-  detailState = {id, month: g.period==='mensual' ? (period? +period.split('-')[1]-1 : view.month) : null};
-  const ov = openSheet('<div id="detail"></div>');
-  ov.dataset.detail = '1';
+  const m = period && period.length>4 ? +period.split('-')[1]-1 : curMonthFor(+g.year);
+  detailState = {id, month: m, all:false};
+  const ov = document.createElement('div'); ov.className='page';
+  ov.innerHTML = '<div id="detail"></div>';
+  $('#modals').appendChild(ov);
   refreshDetail();
+  requestAnimationFrame(()=>{ const s=ov.querySelector('.mchip.sel'); const c=ov.querySelector('.months'); if(s&&c) c.scrollLeft = s.offsetLeft - c.clientWidth/2 + s.clientWidth/2; });
+}
+function monthChips(g){
+  const y=+g.year; let s='';
+  for (let m=0;m<12;m++){
+    const k=monthKind(y,m), st = g.period==='mensual' ? monthState(g,y,m) : null;
+    const done = st && st.cls==='ok';
+    s += `<button class="mchip ${k} ${m===detailState.month?'sel':''}" data-bm="${m}">${MES3[m]}${done?'<span class="ck">✓</span>':''}</button>`;
+  }
+  return s;
 }
 function refreshDetail(){
   const box = document.getElementById('detail'); if (!box || !detailState) return;
   const g = db.goals[detailState.id]; if (!g || g.deleted) { closeAll(); return; }
-  const year = +g.year, col = g.color||COLORS[0];
-  const period = g.period==='mensual' ? monthKey(year, detailState.month) : String(year);
+  const year = +g.year, col = g.color||COLORS[0], m = detailState.month;
+  const mk = monthKey(year, m);
+  const period = g.period==='mensual' ? mk : String(year);
   const p = progress(g, period);
   const R=64, C=2*Math.PI*R, frac=Math.min(1,(p.pct||0)/100);
-  let h = `<div class="shead"><h3>${g.emoji||'🎯'} ${esc(g.title)}</h3><button class="linkbtn" id="dEdit">Editar</button><button class="xbtn" data-close>✕</button></div>`;
-  if (g.period==='mensual') h += `<div class="dmonth" style="margin:0 0 10px"><button class="arrow" id="dPrev">‹</button><b>${MES[detailState.month]} ${year}</b><button class="arrow" id="dNext">›</button></div>`;
-  h += `<div class="dhero">
-    <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="#eef0f6" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}"/></svg>
+  const keepScroll = box.querySelector('.months')?.scrollLeft;
+  let h = `<div class="phead"><div class="hrow">
+      <button class="ibtn" id="dBack"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="htitle" style="font-size:17px">${g.emoji||'🎯'} ${esc(g.title)}</div>
+      <button class="ibtn" id="dEdit" title="Editar"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
+    <div class="months">${monthChips(g)}</div>
+    <div class="legend"><span><i class="lp"></i>ya pasó</span><span><i class="lc"></i>mes actual</span><span><i class="lf"></i>por venir</span></div></div>
+  <div class="pbody">`;
+  h += `<div class="dhero">`;
+  if (g.period==='anual') h += `<div class="dlabel">Objetivo ${year}</div>`;
+  else h += `<div class="dlabel">${MES[m]} ${year}</div>`;
+  h += `<div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="#eef0f6" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}"/></svg>
       <div class="in"><b style="color:${pctColor(p.pct)}">${p.pct==null?'—':Math.round(p.pct)+'%'}</b><small>${p.pct!=null&&p.pct>=100?'¡cumplido!':'de la meta'}</small></div></div>
     <div class="dvals"><b>${fmtVal(g,p.v??0)}</b> ${p.t?'de '+fmtVal(g,p.t):'<i>(sin meta)</i>'}</div>`;
-  if (p.t && !cfg.hide){
-    const falta = p.t - (p.v||0);
-    if (falta>0) h += `<div style="color:var(--mut);font-size:13px;margin-top:4px">Faltan ${fmtVal(g,falta)}</div>`;
-  }
+  if (p.t && !cfg.hide){ const falta = p.t - (p.v||0); if (falta>0) h += `<div style="color:var(--mut);font-size:13px;margin-top:4px">Faltan ${fmtVal(g,falta)}</div>`; }
   if (g.period==='anual' && p.t){
     const fr = yearExpectedFrac(year);
     if (fr>0 && fr<1 && p.pct<100){
       const st = g.mode==='set' && g.start ? +g.start : 0;
-      const esperado = st + (p.t-st)*fr;
-      const diff = (p.v??st) - esperado;
+      const esperado = st + (p.t-st)*fr, diff = (p.v??st) - esperado;
       const mesesRest = Math.max(1, 12 - now.getMonth() - (now.getDate()/31));
       const porMes = Math.max(0,(p.t-(p.v??st)))/mesesRest;
       h += `<div class="pace" style="background:${diff>=0?'var(--ok-soft)':'var(--warn-soft)'};color:${diff>=0?'#166534':'#92400e'}">${diff>=0?'✅ Vas al día':'⏳ Vas un poco atrás'} · hoy deberías estar en ${fmtVal(g,Math.round(esperado))}<br>Para llegar necesitás ~${fmtVal(g,Math.ceil(porMes))} por mes</div>`;
     }
   }
-  if (g.period==='mensual') h += `<div style="margin-top:8px"><button class="linkbtn" id="dMT">${monthTargetIsCustom(g,period)?'✏️ Meta especial de este mes':'Cambiar la meta solo para este mes'}</button></div>`;
+  if (g.period==='mensual') h += `<div style="margin-top:6px"><button class="linkbtn" id="dMT">${monthTargetIsCustom(g,period)?'✏️ Meta especial de este mes':'Cambiar la meta solo para este mes'}</button></div>`;
   h += `<button class="btn" id="dAdd" style="margin-top:12px">${g.mode==='sum'?'+ Sumar avance':'Actualizar valor'}</button></div>`;
+
+  // tarjeta del mes elegido (objetivos anuales)
+  if (g.period==='anual'){
+    const mg = monthGain(g, m), kind = monthKind(year,m);
+    let t;
+    if (mg.has) t = g.mode==='sum'
+      ? `Sumaste <b>${fmtVal(g,mg.d)}</b> en ${mg.n} registro${mg.n>1?'s':''}`
+      : `Pasaste de ${fmtVal(g,mg.from)} a ${fmtVal(g,mg.to)}: <b style="color:${mg.d>=0?'var(--ok)':'var(--bad)'}">${mg.d>=0?'+':''}${fmtVal(g,mg.d)}</b>`;
+    else t = kind==='fut' ? 'Todavía no llegó este mes.' : 'Sin registros este mes.';
+    h += `<div class="mcard"><div class="mct">${MES[m]}</div><div>${t}</div></div>`;
+  }
   h += `<div class="chart">${g.period==='mensual' ? chartMonthly(g) : chartAnnual(g)}</div>`;
-  const ups = updatesOf(g.id, period).sort((a,b)=> a.date===b.date ? b.updatedAt-a.updatedAt : (a.date<b.date?1:-1));
-  h += `<div class="sec"><h2>Historial ${g.period==='mensual'?'de '+MES[detailState.month]:'del año'}</h2><span>${ups.length} registro${ups.length===1?'':'s'}</span></div>`;
+
+  const showAll = g.period==='anual' && detailState.all;
+  const ups = updatesOf(g.id, period).filter(u=> showAll || u.date.startsWith(mk) || (g.period==='mensual'))
+    .sort((a,b)=> a.date===b.date ? b.updatedAt-a.updatedAt : (a.date<b.date?1:-1));
+  h += `<div class="sec"><h2>${showAll?'Todo el año':'Registros de '+MES[m]}</h2>${g.period==='anual'?`<button class="linkbtn" id="dAll">${showAll?'Ver solo '+MES[m]:'Ver todo el año'}</button>`:`<span>${ups.length} registro${ups.length===1?'':'s'}</span>`}</div>`;
   h += ups.length ? `<div class="hist">${ups.map(u=>`<div class="hitem" data-u="${u.id}"><div class="hd">${fmtDate(u.date)}</div><div class="hn">${esc(u.note||'')}</div><div class="hv">${g.mode==='sum'&&u.value>0&&!cfg.hide?'+':''}${fmtVal(g,+u.value)}</div></div>`).join('')}</div>`
-    : `<div class="empty" style="padding:18px">Sin registros todavía.</div>`;
+    : `<div class="empty" style="padding:18px">Sin registros.</div>`;
+  h += `</div>`;
   box.innerHTML = h;
-  box.closest('.overlay').querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{ detailState=null; closeAll(); });
+  const mc = box.querySelector('.months'); if (keepScroll!=null) mc.scrollLeft = keepScroll;
+  box.querySelector('#dBack').onclick = () => { detailState=null; closeAll(); render(); };
   box.querySelector('#dEdit').onclick = () => openGoalForm(g.id);
-  box.querySelector('#dAdd').onclick = () => openUpdateForm(g.id, period);
+  box.querySelector('#dAdd').onclick = () => openUpdateForm(g.id, period, null, g.period==='anual' ? m : null);
   box.querySelectorAll('.hitem').forEach(el=>el.onclick=()=>openUpdateForm(g.id, period, el.dataset.u));
   box.querySelectorAll('[data-bm]').forEach(el=>el.onclick=()=>{ detailState.month=+el.dataset.bm; refreshDetail(); });
-  if (g.period==='mensual'){
-    box.querySelector('#dPrev').onclick=()=>{ if(detailState.month>0){detailState.month--; refreshDetail();} };
-    box.querySelector('#dNext').onclick=()=>{ if(detailState.month<11){detailState.month++; refreshDetail();} };
-    box.querySelector('#dMT').onclick=()=>editMonthTarget(g, period);
-  }
+  const da = box.querySelector('#dAll'); if (da) da.onclick=()=>{ detailState.all=!detailState.all; refreshDetail(); };
+  if (g.period==='mensual') box.querySelector('#dMT').onclick=()=>editMonthTarget(g, period);
 }
 function monthTargetIsCustom(g, period){
   let mt = g.monthTargets; if (typeof mt==='string'){ try{mt=JSON.parse(mt||'{}');}catch(e){mt={};} }
@@ -653,17 +738,22 @@ function chartMonthly(g){
   return s;
 }
 function chartAnnual(g){
-  const W=340,H=170,pl=8,pr=8,pt=14,pb=22, year=+g.year;
+  const W=340,H=170,pl=8,pr=8,pt=14,pb=22, year=+g.year, cw=(W-pl-pr)/12;
   const ups = updatesOf(g.id, String(year)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.updatedAt-b.updatedAt);
   const dayX = d => { const t=new Date(d+'T12:00:00'), y0=new Date(year,0,1), y1=new Date(year+1,0,1); return pl+(W-pl-pr)*((t-y0)/(y1-y0)); };
   const pts=[]; let acc = g.mode==='set' && g.start ? +g.start : 0;
   pts.push([pl, acc]);
   for (const u of ups){ acc = g.mode==='sum' ? acc + (+u.value||0) : +u.value; pts.push([dayX(u.date), acc]); }
   const t = +g.target||0;
-  const max = Math.max(1, t, ...pts.map(p=>p[1]))*1.1, min = 0;
-  const y = v => pt + (H-pt-pb)*(1-(v-min)/(max-min));
+  const max = Math.max(1, t, ...pts.map(p=>p[1]))*1.1;
+  const y = v => pt + (H-pt-pb)*(1-v/max);
   let s=`<svg viewBox="0 0 ${W} ${H}">`;
-  for(let m=0;m<12;m++){ const x=pl+(W-pl-pr)*m/12; s+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="#eef0f6"/><text x="${x+(W-pl-pr)/24}" y="${H-7}" font-size="10" text-anchor="middle" fill="#6b7280">${MES3[m][0]}</text>`; }
+  for(let m=0;m<12;m++){
+    const x=pl+cw*m, sel=m===detailState.month, k=monthKind(year,m);
+    if (sel) s+=`<rect x="${x}" y="${pt}" width="${cw}" height="${H-pt-pb}" fill="${g.color||COLORS[0]}" opacity=".10" rx="4"/>`;
+    s+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="#eef0f6"/>`;
+    s+=`<text x="${x+cw/2}" y="${H-7}" font-size="10" text-anchor="middle" fill="${sel?'#4f46e5':k==='fut'?'#b6bacb':'#6b7280'}" font-weight="${sel?700:400}">${MES3[m][0]}</text>`;
+  }
   if (t){
     const st = g.mode==='set'&&g.start?+g.start:0;
     s+=`<line x1="${pl}" y1="${y(st)}" x2="${W-pr}" y2="${y(t)}" stroke="#1e1b4b" stroke-dasharray="4 3" opacity=".35" stroke-width="1.5"/>`;
@@ -675,7 +765,8 @@ function chartAnnual(g){
     s+=`<path d="${d}" fill="none" stroke="${g.color||COLORS[0]}" stroke-width="2.5" stroke-linejoin="round"/>`;
     const lp=pts[pts.length-1]; s+=`<circle cx="${lp[0]}" cy="${y(lp[1])}" r="4.5" fill="${g.color||COLORS[0]}" stroke="#fff" stroke-width="2"/>`;
   }
-  s+=`</svg><div style="font-size:11px;color:var(--mut);text-align:center;margin-top:2px">Tu evolución en el año · punteada: el ritmo para llegar · verde: la meta</div>`;
+  for(let m=0;m<12;m++) s+=`<rect data-bm="${m}" x="${pl+cw*m}" y="0" width="${cw}" height="${H}" fill="transparent" style="cursor:pointer"/>`;
+  s+=`</svg><div style="font-size:11px;color:var(--mut);text-align:center;margin-top:2px">Tu evolución · punteada: el ritmo para llegar · verde: la meta · tocá un mes</div>`;
   return s;
 }
 
