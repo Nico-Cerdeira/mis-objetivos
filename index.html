@@ -20,7 +20,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 input,select,textarea{font:inherit;color:inherit}
 .hidden{display:none!important}
 #app{max-width:640px;margin:0 auto;min-height:100%;padding-bottom:calc(90px + var(--safe-bot))}
@@ -157,7 +157,7 @@ main{padding:14px}
 .pdots.shake{animation:shake .35s}
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .pad{display:grid;grid-template-columns:repeat(3,74px);gap:14px 22px}
-.pad button{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:28px;font-weight:500}
+.pad button{touch-action:manipulation;user-select:none;-webkit-user-select:none;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:28px;font-weight:500}
 .pad button:active{background:rgba(255,255,255,.3)}
 .pad button.ghost{background:none;font-size:15px}
 #lock .forgot{margin-top:22px;color:#e0e7ff;font-size:13px;text-decoration:underline;opacity:.85}
@@ -198,8 +198,8 @@ main{padding:14px}
    Mis Objetivos — v1
    Datos locales (localStorage) + sync opcional con Google Sheets
    ========================================================= */
-const APP_VERSION = '1.0.0';
-const LS = {data:'mo_data_v1', pend:'mo_pending_v1', cfg:'mo_cfg_v1', pin:'mo_pin_v1'};
+const APP_VERSION = '1.1.0';
+const LS = {data:'mo_data_v1', pend:'mo_pending_v1', cfg:'mo_cfg_v1', pin:'mo_pin_v2'};
 const MES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const MES3 = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const EMOJIS = ['🎯','📈','💰','🐷','💼','🧾','📱','📸','🎥','✍️','🏃','💪','📚','🧠','✈️','🏠','❤️','⭐'];
@@ -684,8 +684,9 @@ function openSettings(){
   const html = `<div class="shead"><h3>Ajustes</h3><button class="xbtn" data-close>✕</button></div>
     <div class="slist">
       <button class="sitem" id="sHide"><span class="si">🙈</span><span class="st">Ocultar números<small>Para usar la app delante de otros. También desde el ojito de arriba.</small></span><span class="switch ${cfg.hide?'on':''}"></span></button>
-      <button class="sitem" id="sPin"><span class="si">🔒</span><span class="st">Cambiar PIN</span><span>›</span></button>
-      <div class="sitem"><span class="si">⏱️</span><span class="st">Bloquear al salir de la app<small>Después de este tiempo pide el PIN de nuevo.</small></span>
+      <button class="sitem" id="sPin"><span class="si">🔒</span><span class="st">Pedir PIN para entrar<small>${hasPin()?'Activado.':'Desactivado. Activalo para proteger la app con 4 números.'}</small></span><span class="switch ${hasPin()?'on':''}"></span></button>
+      ${hasPin()?'<button class="sitem" id="sPinCh"><span class="si">🔑</span><span class="st">Cambiar PIN</span><span>›</span></button>':''}
+      <div class="sitem ${hasPin()?'':'hidden'}"><span class="si">⏱️</span><span class="st">Bloquear al salir de la app<small>Después de este tiempo pide el PIN de nuevo.</small></span>
         <select id="sLock" style="border:1.5px solid var(--line);border-radius:10px;padding:6px">${[[0,'Al instante'],[1,'1 minuto'],[5,'5 minutos'],[15,'15 minutos']].map(([v,l])=>`<option value="${v}" ${+cfg.lockMin===v?'selected':''}>${l}</option>`).join('')}</select></div>
     </div>
     <div class="sec"><h2>Google Drive</h2><span id="sSyncWhen"></span></div>
@@ -704,7 +705,8 @@ function openSettings(){
     <p style="text-align:center;color:var(--mut);font-size:12px;margin-top:18px">Mis Objetivos v${APP_VERSION}</p>`;
   openSheet(html, sh=>{
     sh.querySelector('#sHide').onclick=()=>{ cfg.hide=!cfg.hide; saveCfg(); sh.querySelector('#sHide .switch').classList.toggle('on',cfg.hide); render(); };
-    sh.querySelector('#sPin').onclick=()=>{ closeAll(); startPinSetup(true); };
+    sh.querySelector('#sPin').onclick=()=>{ closeAll(); if(hasPin()) showLock('disable','Ingresá tu PIN actual para desactivarlo'); else startPinSetup(false); };
+    const ch=sh.querySelector('#sPinCh'); if(ch) ch.onclick=()=>{ closeAll(); showLock('verify','Ingresá tu PIN actual'); };
     sh.querySelector('#sLock').onchange=e=>{ cfg.lockMin=+e.target.value; saveCfg(); };
     sh.querySelector('#sSave').onclick=async()=>{
       const url=sh.querySelector('#sUrl').value.trim(), key=sh.querySelector('#sKey').value.trim();
@@ -758,29 +760,37 @@ function buildPad(){
     const b=document.createElement('button'); b.textContent=k;
     if(!k){ b.className='ghost'; b.disabled=true; }
     if(k==='⌫') b.className='ghost';
-    b.onclick=()=>pinKey(k); pad.appendChild(b);
+    b.addEventListener('pointerdown', e=>{ e.preventDefault(); pinKey(k); }); pad.appendChild(b);
   });
 }
 function drawDots(){ $('#pdots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('f', i<pinBuf.length)); }
 function showLock(mode, msg){
   pinMode=mode; pinBuf=''; drawDots();
   $('#lockMsg').textContent = msg;
-  $('#forgotBtn').classList.toggle('hidden', mode!=='unlock');
+  const fb=$('#forgotBtn'); fb.textContent = mode==='unlock' ? 'Olvidé mi PIN' : 'Cancelar';
+  pinCancelable = mode!=='unlock';
   $('#lock').classList.remove('hidden');
   $('#app').classList.add('hidden'); $('#modals').classList.add('hidden');
 }
 function hideLock(){ $('#lock').classList.add('hidden'); $('#app').classList.remove('hidden'); $('#modals').classList.remove('hidden'); unlocked=true; }
 function shake(msg){ const d=$('#pdots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); if(msg) $('#lockMsg').textContent=msg; setTimeout(()=>{pinBuf='';drawDots();},250); }
-function startPinSetup(change){ showLock('new', change?'Elegí tu nuevo PIN de 4 números':'Creá un PIN de 4 números para entrar'); }
+function startPinSetup(change){ showLock('new', change?'Elegí tu nuevo PIN de 4 números':'Elegí un PIN de 4 números'); }
+const hasPin = () => !!loadJ(LS.pin,null);
+let pinCancelable=false;
+async function pinOk(entered){ const st=loadJ(LS.pin,null); return !!st && await sha256(st.salt+entered)===st.hash; }
 async function pinKey(k){
   if (k==='⌫'){ pinBuf=pinBuf.slice(0,-1); drawDots(); return; }
   if (!/\d/.test(k) || pinBuf.length>=4) return;
   pinBuf+=k; drawDots();
   if (pinBuf.length<4) return;
   const entered=pinBuf;
-  if (pinMode==='unlock'){
-    const st=loadJ(LS.pin,null);
-    if (st && await sha256(st.salt+entered)===st.hash){ pinFails=0; setTimeout(()=>{ hideLock(); afterUnlock(); },120); }
+  if (pinMode==='unlock' || pinMode==='disable' || pinMode==='verify'){
+    if (await pinOk(entered)){
+      pinFails=0;
+      if (pinMode==='verify'){ setTimeout(()=>{ pinMode='new'; pinBuf=''; drawDots(); $('#lockMsg').textContent='Elegí tu nuevo PIN de 4 números'; },120); return; }
+      if (pinMode==='disable'){ localStorage.removeItem(LS.pin); setTimeout(()=>{ hideLock(); render(); toast('PIN desactivado'); },120); return; }
+      setTimeout(()=>{ hideLock(); afterUnlock(); },120);
+    }
     else { pinFails++; shake(pinFails>=5?'PIN incorrecto ('+pinFails+' intentos)':'PIN incorrecto'); }
   } else if (pinMode==='new'){
     pinFirst=entered; setTimeout(()=>{ pinMode='confirm'; pinBuf=''; drawDots(); $('#lockMsg').textContent='Repetí el PIN para confirmar'; },150);
@@ -792,19 +802,20 @@ async function pinKey(k){
 }
 document.addEventListener('keydown', e=>{ if($('#lock').classList.contains('hidden')) return; if(/^\d$/.test(e.key)) pinKey(e.key); else if(e.key==='Backspace') pinKey('⌫'); });
 $('#forgotBtn').onclick=()=>{
+  if (pinCancelable){ hideLock(); render(); return; }
   if (cfg.key){
     const k = prompt('Para crear un PIN nuevo, escribí la clave secreta de Google Drive (la de Code.gs):');
     if (k==null) return;
-    if (k.trim()===cfg.key){ localStorage.removeItem(LS.pin); startPinSetup(true); }
+    if (k.trim()===cfg.key){ localStorage.removeItem(LS.pin); hideLock(); afterUnlock(); toast('PIN desactivado. Podés crear otro en Ajustes.'); }
     else alert('La clave no coincide.');
     return;
   }
-  if (!confirm('Esta app no está conectada a Google Drive, así que no hay forma de verificar que sos vos.\n\nSi seguís, se BORRAN todos los datos de este dispositivo y empezás de cero. ¿Continuar?')) return;
+  if (!confirm('Esta app no está conectada a Google Drive, así que no hay forma de verificar que sos vos.\n\nSi seguís, se BORRAN todos los datos de este dispositivo y entrás sin PIN. ¿Continuar?')) return;
   Object.values(LS).forEach(k=>localStorage.removeItem(k));
   location.reload();
 };
 function lockIfNeeded(){
-  if (!loadJ(LS.pin,null)) { startPinSetup(false); return; }
+  if (!hasPin()) { hideLock(); afterUnlock(); return; }
   showLock('unlock','Ingresá tu PIN');
 }
 document.addEventListener('visibilitychange', ()=>{

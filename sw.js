@@ -1,5 +1,5 @@
 // Mis Objetivos — service worker (funciona sin internet)
-const CACHE = 'mis-objetivos-v1.0.0';
+const CACHE = 'mis-objetivos-v1.1.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
